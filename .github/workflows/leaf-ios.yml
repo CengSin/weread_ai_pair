@@ -23,7 +23,7 @@ jobs:
           mkdir Payload
           ditto "$RUNNER_TEMP/products/Leaf.app" Payload/Leaf.app
           plutil -lint Payload/Leaf.app/Info.plist
-          xcrun lipo -verify_arch arm64 Payload/Leaf.app/Leaf
+          xcrun lipo Payload/Leaf.app/Leaf -verify_arch arm64
           /usr/bin/zip -qry Leaf-unsigned.ipa Payload
           unzip -tq Leaf-unsigned.ipa
           shasum -a 256 Leaf-unsigned.ipa
