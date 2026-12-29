@@ -1,0 +1,35 @@
+name: Leaf iPhone build
+on:
+  push:
+    branches: [build/leaf-ios]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  iphone:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile and package unsigned iPhone app
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          xcodebuild -project Leaf.xcodeproj -target Leaf -configuration Release \
+            -sdk iphoneos ARCHS=arm64 CODE_SIGNING_ALLOWED=NO \
+            CONFIGURATION_BUILD_DIR="$RUNNER_TEMP/products" build
+          mkdir Payload
+          ditto "$RUNNER_TEMP/products/Leaf.app" Payload/Leaf.app
+          plutil -lint Payload/Leaf.app/Info.plist
+          xcrun lipo -verify_arch arm64 Payload/Leaf.app/Leaf
+          /usr/bin/zip -qry Leaf-unsigned.ipa Payload
+          unzip -tq Leaf-unsigned.ipa
+          shasum -a 256 Leaf-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Leaf-unsigned
+          path: Leaf-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14
