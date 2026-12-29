@@ -1,7 +1,6 @@
 import SwiftUI
 import Vision
 import AppIntents
-import UniformTypeIdentifiers
 import ImageIO
 
 struct ReadPageIntent: AppIntent {
@@ -9,7 +8,7 @@ struct ReadPageIntent: AppIntent {
     static var description = IntentDescription("导入截图，在本机识别书页文字并确认阅读目标。")
     static var openAppWhenRun: Bool = true
 
-    @Parameter(title: "书页截图", supportedContentTypes: [.image])
+    @Parameter(title: "书页截图")
     var screenshot: IntentFile
 
     @MainActor

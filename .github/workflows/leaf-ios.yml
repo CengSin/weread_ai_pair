@@ -10,7 +10,7 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Compile and package unsigned iPhone app
@@ -27,7 +27,7 @@ jobs:
           /usr/bin/zip -qry Leaf-unsigned.ipa Payload
           unzip -tq Leaf-unsigned.ipa
           shasum -a 256 Leaf-unsigned.ipa
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: Leaf-unsigned
           path: Leaf-unsigned.ipa
