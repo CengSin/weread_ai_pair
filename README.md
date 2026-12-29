@@ -2,9 +2,19 @@
 
 适用于 iOS 17 及以上。需要 Mac 和 Xcode 16 或更新版本。此工程无第三方依赖，未签名，尚未在 Xcode 或真机运行。
 
+## 在 Mac 上获取项目
+
+打开终端，执行以下命令。私有仓库需要先登录具有访问权限的 GitHub 账号。
+
+```bash
+git clone https://github.com/CengSin/weread_ai_pair.git
+cd weread_ai_pair
+open Leaf.xcodeproj
+```
+
 ## 首次安装
 
-1. 解压并打开 Leaf.xcodeproj，选择 Leaf target，在 Signing & Capabilities 选择自己的 Team，并将 Bundle Identifier 改成独有的标识符。
+1. 在 Xcode 中选择 Leaf target，在 Signing & Capabilities 选择自己的 Team，并将 Bundle Identifier 改成独有的标识符。
 2. 连接 iPhone，按 Xcode 提示完成配对并启用开发者模式，选择手机为运行设备，按 ⌘R。
 3. 在页间右上角打开设置，选择 OpenAI 或 DeepSeek，确认账户可用的对话模型名称并填写对应 API Key。使用个人 API 账户，费用由服务商收取。切换服务商后需重新输入密钥。保存在钥匙串的密钥可在设置中移除。
 4. 先试「导入书页截图」，或者粘贴一段文字，填写书名和阅读目的，检查内容再确认发送。
